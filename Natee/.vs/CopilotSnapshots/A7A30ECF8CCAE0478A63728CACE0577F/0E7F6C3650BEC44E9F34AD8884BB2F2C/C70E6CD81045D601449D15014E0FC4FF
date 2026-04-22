@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Natee.Services;
+
+namespace Natee
+{
+    public partial class ProfitReportForm : Form
+    {
+        public ProfitReportForm()
+        {
+            InitializeComponent();
+
+            // wire up button click
+            btnLoad.Click += BtnLoad_Click;
+
+            // load initial data for selected date
+            DReportLoad(FromDate.Value.Date);
+        }
+
+        private void BtnLoad_Click(object? sender, EventArgs e)
+        {
+            DReportLoad(FromDate.Value.Date);
+        }
+
+        private void DReportLoad(DateTime date)
+        {
+            try
+            {
+                // get total cash for the date
+                decimal cash = ProfitReportService.GetCashReport(date);
+
+                // prepare a simple data table with date and total
+                var table = new DataTable();
+                table.Columns.Add("التاريخ", typeof(string));
+                table.Columns.Add("الحصالة", typeof(decimal));
+
+                table.Rows.Add(date.ToString("yyyy-MM-dd"), cash);
+
+                DgvCash.DataSource = table;
+
+                // optionally adjust column formatting
+                if (DgvCash.Columns.Count >=2)
+                {
+                    DgvCash.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                    DgvCash.Columns[1].DefaultCellStyle.Format = "N2";
+                    DgvCash.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("فشل تحميل بيانات التقرير: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

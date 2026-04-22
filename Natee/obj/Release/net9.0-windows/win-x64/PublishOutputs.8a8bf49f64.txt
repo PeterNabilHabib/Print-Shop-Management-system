@@ -1,0 +1,9 @@
+C:\Users\hp\Desktop\natee\Natee.pdb
+C:\Users\hp\Desktop\natee\appsettings.json
+C:\Users\hp\Desktop\natee\D3DCompiler_47_cor3.dll
+C:\Users\hp\Desktop\natee\PenImc_cor3.dll
+C:\Users\hp\Desktop\natee\PresentationNative_cor3.dll
+C:\Users\hp\Desktop\natee\vcruntime140_cor3.dll
+C:\Users\hp\Desktop\natee\wpfgfx_cor3.dll
+C:\Users\hp\Desktop\natee\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\hp\Desktop\natee\Natee.exe

@@ -1,0 +1,76 @@
+﻿//using Natee.Models;
+
+namespace Natee
+{
+    public partial class Home : Form
+    {
+       // private NateeDbContext context = new NateeDbContext();
+        public Home()
+        {
+            InitializeComponent();
+
+        }
+
+        private void Exit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void ActiveUserText_Click(object sender, EventArgs e)
+        {
+            UserName.Focus();
+        }
+
+        private void ActivePasswordText_Click(object sender, EventArgs e)
+        {
+            Password.Focus();
+        }
+
+        private void login_Click(object sender, EventArgs e)
+        {
+
+            //var user = context.Users.FirstOrDefault(u => u.UserName == UserName.Text && u.PasswordHash == Password.Text);
+            //if (user != null)
+            //{
+                // Successful login
+              //  MessageBox.Show("تم تسجيل الدخول بنجاح ", "تم بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // Proceed to the next form or main application window
+                this.Hide();
+                DashBoard dashboard = new DashBoard();
+                dashboard.ShowDialog();
+
+
+            //}
+            // else
+            //{
+                // Failed login
+               // MessageBox.Show("اسم مستخدم خطأ او كلمة مرور غير صحيحة ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            // }
+        }
+
+        private void Password_KeyDown(object sender, KeyEventArgs e)
+        {
+           // if (e.KeyCode == Keys.Enter)
+           // {
+              //  var user = context.Users.FirstOrDefault(u => u.UserName == UserName.Text && u.PasswordHash == Password.Text);
+                // if (user != null)
+                // {
+                    // Successful login
+               //     MessageBox.Show("تم تسجيل الدخول بنجاح ", "تم بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // Proceed to the next form or main application window
+                    this.Hide();
+                    DashBoard dashboard = new DashBoard();
+                    dashboard.ShowDialog();
+
+
+               // }
+               // else
+               // {
+                    // Failed login
+                 //   MessageBox.Show("اسم مستخدم خطأ او كلمة مرور غير صحيحة ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // }
+           // }
+
+        }
+    }
+}

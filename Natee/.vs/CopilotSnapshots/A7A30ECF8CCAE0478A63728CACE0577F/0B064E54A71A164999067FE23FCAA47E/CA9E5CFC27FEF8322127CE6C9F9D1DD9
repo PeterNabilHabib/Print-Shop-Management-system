@@ -1,0 +1,66 @@
+﻿using Natee.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Natee.Services
+{
+    internal class ProfitReportService
+    {
+        public static decimal GetCashReport(DateTime date)
+        {
+            using (var context = new NateeDbContext())
+            {
+                var Cash = context.Invoices
+                    .Where(inv => inv.Order.OrderDate.HasValue && inv.Order.OrderDate.Value.Date == date.Date)
+                    .Sum(inv =>  inv.PaidAmount ?? 0);
+                return Cash;
+            }
+        }
+
+        public static decimal GetCashReportRange(DateTime fromDate, DateTime toDate)
+        {
+            // ensure toDate includes the whole day
+            var from = fromDate.Date;
+            var to = toDate.Date;
+
+            using (var context = new NateeDbContext())
+            {
+                var cash = context.Invoices
+                    .Where(inv => inv.Order.OrderDate.HasValue && inv.Order.OrderDate.Value.Date >= from && inv.Order.OrderDate.Value.Date <= to)
+                    .Sum(inv => inv.PaidAmount ??0);
+                return cash;
+            }
+        }
+
+        public static List<(DateTime Date, decimal Cash)> GetDailyCashTotals(DateTime fromDate, DateTime toDate)
+        {
+            var from = fromDate.Date;
+            var to = toDate.Date;
+
+            using (var context = new NateeDbContext())
+            {
+                // group invoices by date and sum PaidAmount
+                var grouped = context.Invoices
+                    .Where(inv => inv.Order.OrderDate.HasValue && inv.Order.OrderDate.Value.Date >= from && inv.Order.OrderDate.Value.Date <= to)
+                    .GroupBy(inv => inv.Order.OrderDate.Value.Date)
+                    .Select(g => new { Date = g.Key, Total = g.Sum(inv => inv.PaidAmount ??0) })
+                    .ToList();
+
+                // map to dictionary for quick lookup
+                var dict = grouped.ToDictionary(x => x.Date, x => x.Total);
+
+                var result = new List<(DateTime Date, decimal Cash)>();
+                for (var d = from; d <= to; d = d.AddDays(1))
+                {
+                    dict.TryGetValue(d, out var total);
+                    result.Add((d, total));
+                }
+
+                return result;
+            }
+        }
+    }
+}

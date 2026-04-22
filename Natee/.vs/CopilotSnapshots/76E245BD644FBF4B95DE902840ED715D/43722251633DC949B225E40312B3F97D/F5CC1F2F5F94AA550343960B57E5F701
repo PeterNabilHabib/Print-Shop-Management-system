@@ -1,0 +1,199 @@
+﻿using Natee.Models;
+using Natee.Services;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using WinFormsApp1.ManagerService;
+
+namespace Natee
+{
+    public partial class CrudInvoices : Form
+    {
+        int IdOfInvoice = 0;
+        public CrudInvoices()
+        {
+            InitializeComponent();
+            LoadData();
+            LoadDataInStatusCompo();
+            LaodDataInCustomerNameFilterCompo();
+            LaodDataInStatusFilterCompo();
+            
+        }
+        private void LoadData()
+        {
+            var startDate = FromDate.Value.Date;
+            var endDate = ToDate.Value.Date;
+            if (startDate > endDate)
+            {
+                MessageBox.Show("تاريخ البداية يجب أن يكون قبل تاريخ النهاية.");
+                return;
+            }
+            // Make endDate inclusive for the whole day so that filters which compare full DateTime include invoices on the end date
+            var endDateInclusive = endDate.AddDays(1).AddTicks(-1);
+
+            string? statusFilter = null;
+            if (StatusFilter.Text != "الكل")
+            {
+                statusFilter = StatusFilter.Text;
+            }
+            string? customerFilter = null;
+            if (CustomerFilter.Text != "الكل")
+            {
+                customerFilter = CustomerFilter.Text;
+            }
+
+            var filteredInvoices = InvoicesService.GetInvoicesByFilters(customerFilter, startDate, endDateInclusive, statusFilter);
+            DgvInvoices.DataSource = filteredInvoices;
+            if (DgvInvoices.Columns.Count > 0)
+            {
+                DgvInvoices.Columns["Id"].HeaderText = "رقم الفاتورة";
+                DgvInvoices.Columns["CustomerName"].HeaderText = "العميل";
+                DgvInvoices.Columns["InvoiceDate"].HeaderText = "تاريخ";
+                DgvInvoices.Columns["PreviousDebt"].HeaderText = "الديون";
+                DgvInvoices.Columns["currentAmount"].HeaderText = "سعر الفاتورة";
+                DgvInvoices.Columns["totalAmount"].HeaderText = "المبلغ الإجمالي";
+                DgvInvoices.Columns["PaidAmount"].HeaderText = "المبلغ المدفوع";
+                DgvInvoices.Columns["PaymentStatus"].HeaderText = "حالة الفاتورة";
+
+
+            }
+
+        }
+        private void LoadDataInStatusCompo()
+        {
+            var statusList = new List<string> { "مدفوع", "غير مدفوع", "مدفوع جزئياً" };
+            Status.DataSource = statusList;
+        }
+        private void LaodDataInStatusFilterCompo()
+        {
+            var statusList = new List<string> { "الكل", "مدفوع", "غير مدفوع", "مدفوع جزئياً" };
+
+            StatusFilter.DataSource = statusList;
+        }
+        private void LaodDataInCustomerNameFilterCompo()
+        {
+
+            var customerNames = InvoicesService.GetAllInvoices()
+                .Select(i => i.CustomerName)
+                .Distinct()
+                .Where(n => !string.IsNullOrEmpty(n))
+                .ToList();
+            // add option for all
+            customerNames.Insert(0, "الكل");
+            CustomerFilter.DataSource = customerNames;
+        }
+        private void Check(Invoice invoice)
+        {
+            var status = (invoice?.PaymentStatus ?? string.Empty).Trim();
+            if (string.Equals(status, "Fully Paid", StringComparison.OrdinalIgnoreCase))
+            {
+                Status.SelectedItem = "مدفوع";
+            }
+            else if (string.Equals(status, "Partially Paid", StringComparison.OrdinalIgnoreCase))
+            {
+                Status.SelectedItem = "مدفوع جزئياً";
+            }
+            else
+            {
+                Status.SelectedItem = "غير مدفوع";
+            }
+
+        }
+
+        private void DgvInvoices_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            IdOfInvoice = Convert.ToInt32(DgvInvoices.Rows[e.RowIndex].Cells["Id"].Value);
+            var invoice = InvoicesService.GetInvioceById(IdOfInvoice);
+            if (invoice != null)
+            {
+                var final = invoice.FinalTotal ?? 0m;
+                var paid = invoice.PaidAmount ?? 0m;
+                var remaining = final - paid;
+                paiedText.Text = remaining.ToString();
+                Check(invoice);
+            }
+            else
+            {
+                paiedText.Text = string.Empty;
+            }
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            var startDate = FromDate.Value.Date;
+            var endDate = ToDate.Value.Date;
+            if (startDate > endDate)
+            {
+                MessageBox.Show("تاريخ البداية يجب أن يكون قبل تاريخ النهاية.");
+                return;
+            }
+            var endDateInclusive = endDate.AddDays(1).AddTicks(-1);
+
+            string? statusFilter = null;
+            if (StatusFilter.Text != "الكل")
+            {
+                statusFilter = StatusFilter.Text;
+            }
+            string? customerFilter = null;
+            if (CustomerFilter.Text != "الكل")
+            {
+                customerFilter = CustomerFilter.Text;
+            }
+
+            var filteredInvoices = InvoicesService.GetInvoicesByFilters(customerFilter, startDate, endDateInclusive, statusFilter);
+            DgvInvoices.DataSource = filteredInvoices;
+
+
+        }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+            if (IdOfInvoice <= 0)
+            {
+                MessageBox.Show("يرجى اختيار فاتورة أولاً.");
+                return;
+            }
+
+            if (!decimal.TryParse(paiedText.Text, out var paymentValue))
+            {
+                MessageBox.Show("يرجى إدخال رقم صالح للمبلغ المدفوع.");
+                return;
+            }
+
+            if (paymentValue <= 0)
+            {
+                MessageBox.Show("المبلغ يجب أن يكون أكبر من صفر.");
+                return;
+            }
+
+            // apply payment using service method which will update PaidAmount and PaymentStatus correctly
+            InvoicesService.PayInvoice(IdOfInvoice, paymentValue);
+            // reload grid
+            LoadData();
+            // clear input
+            paiedText.Text = string.Empty;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (IdOfInvoice == 0)
+            {
+                ErrorMessageBox.ErrorCustum("يرجى اختيار فاتورة أولاً.");
+            }
+            else 
+            {
+                DetailesOfInvoices detailsForm = new DetailesOfInvoices();
+                detailsForm.IdOfInvoice = IdOfInvoice;
+                detailsForm.ShowDialog();
+            }
+
+        }
+    }
+}

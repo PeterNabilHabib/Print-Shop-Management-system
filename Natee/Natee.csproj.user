@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_LastSelectedProfileId>E:\peter\ITI .net\مراجعة back end\Natee\Properties\PublishProfiles\FolderProfile2.pubxml</_LastSelectedProfileId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="CrudCategory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CrudCustomers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CrudInvoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CrudServices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CrudUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DashBoard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DetailesOfInvoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MakeInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PayDebt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PaymentsHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProfitReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,112 @@
+﻿using Natee.Models;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Natee
+{
+    public partial class MakeInvoice : Form
+    {
+        private NateeDbContext _context = new NateeDbContext();
+        int selectedCustomerId = 0;
+        int? catId = null;
+        public MakeInvoice()
+        {
+            InitializeComponent();
+            LoadCustomerDataInCombo();
+            LoadCategoriesData();
+        }
+        private void LoadCustomerPrices(int customerId, int? categoryId = null)
+        {
+            using (var context = new Natee.Models.NateeDbContext())
+            {
+                var q = context.CustomerPrices
+                    .Where(cp => cp.CustomerId == customerId);
+
+                if (categoryId.HasValue && categoryId.Value != 0)
+                {
+                    q = q.Where(cp => cp.Service.CategoryId == categoryId.Value);
+                }
+
+                var displayList = q.Select(cp => new
+                {
+                    ServiceName = cp.Service.ServiceName,
+                    Price = cp.CustomPrice,
+                    ServiceId = cp.ServiceId
+                }).ToList();
+
+                DGVCrudPrices.DataSource = displayList;
+
+                // تنسيق أسماء الأعمدة (اختياري)
+                if (DGVCrudPrices.Columns["ServiceName"] != null)
+                    DGVCrudPrices.Columns["ServiceName"].HeaderText = "اسم الخدمة";
+
+                if (DGVCrudPrices.Columns["Price"] != null)
+                    DGVCrudPrices.Columns["Price"].HeaderText = "السعر الخاص";
+
+                // إخفاء الـ ID عشان مش محتاجين نظهره للمستخدم
+                if (DGVCrudPrices.Columns["ServiceId"] != null)
+                    DGVCrudPrices.Columns["ServiceId"].Visible = false;
+            }
+        }
+        private void LoadCustomerDataInCombo()
+        {
+            var Customers = _context.Customers.ToList();
+            CustomerCombo.DataSource = Customers;
+            CustomerCombo.ValueMember = "CustomerId";
+            CustomerCombo.DisplayMember = "Name";
+        }
+        private void LoadCategoriesData()
+        {
+            var categories = _context.Categories.ToList();
+
+            // إضافة خيار "الكل" برقم 0
+            var allItem = new Category { CategoryId = 0, CategoryName = "كل الفئات" };
+            var list = new List<Category> { allItem };
+            list.AddRange(categories);
+
+            Catcombo.DataSource = list;
+            Catcombo.ValueMember = "CategoryId";
+            Catcombo.DisplayMember = "CategoryName";
+        }
+
+        private void CustomerCombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (CustomerCombo.SelectedValue == null)
+            {
+                DGVCrudPrices.DataSource = null;
+                return;
+            }
+            if (!int.TryParse(CustomerCombo.SelectedValue.ToString(), out int selectedCustomerId)) {
+                this.selectedCustomerId = selectedCustomerId;
+                return; 
+            } 
+
+              catId = null;
+            if (Catcombo.SelectedValue != null && int.TryParse(Catcombo.SelectedValue.ToString(), out int cid) && cid != 0)
+                catId = cid;
+
+            LoadCustomerPrices(this.selectedCustomerId, catId);
+        }
+
+        private void Catcombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (Catcombo.SelectedValue == null) return;
+            if (!int.TryParse(Catcombo.SelectedValue.ToString(), out int catId))
+                this.catId = catId;
+            if (CustomerCombo.SelectedValue != null && int.TryParse(CustomerCombo.SelectedValue.ToString(), out int custId))
+
+            {
+                this.selectedCustomerId = custId;
+                LoadCustomerPrices(this.selectedCustomerId, this.catId);
+            }
+        }
+    }
+
+}

@@ -1,0 +1,470 @@
+﻿using Natee.Models;
+using Natee.Services;
+using Natee.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using WinFormsApp1.ManagerService;
+
+namespace Natee
+{
+    public partial class CrudCustomers : Form
+    {
+        private NateeDbContext _context = new NateeDbContext();
+        int id = 0;
+        int IdOfService = 0;
+        public CrudCustomers()
+        {
+            InitializeComponent();
+            LoadCustomersData();
+            LoadCustomerDataInCombo();
+            LoadServicesDataInCombo();
+            LoadCategoriesData();
+            Catcombo.SelectedIndexChanged += Catcombo_SelectedIndexChanged;
+        }
+        private void LoadCustomersData()
+        {
+            var customers = _context.Customers.Select(c => new { ID = c.CustomerId, Name = c.Name, Phone = c.Phone }).ToList();
+            DGVCustomers.DataSource = null;
+            DGVCustomers.DataSource = customers;
+            if (DGVCustomers.Columns.Count > 0)
+            {
+                DGVCustomers.Columns["ID"].HeaderText = "م";
+                DGVCustomers.Columns["Name"].HeaderText = "اسم العميل";
+                DGVCustomers.Columns["Phone"].HeaderText = "رقم الهاتف";
+
+
+            }
+        }
+        private void LoadCustomerPrices(int customerId, int? categoryId = null)
+        {
+            using (var context = new Natee.Models.NateeDbContext())
+            {
+                var q = context.CustomerPrices
+                    .Where(cp => cp.CustomerId == customerId);
+
+                if (categoryId.HasValue && categoryId.Value != 0)
+                {
+                    q = q.Where(cp => cp.Service.CategoryId == categoryId.Value);
+                }
+
+                var displayList = q.Select(cp => new
+                {
+                    ServiceName = cp.Service.ServiceName,
+                    Price = cp.CustomPrice,
+                    ServiceId = cp.ServiceId
+                }).ToList();
+
+                DGVCrudPrices.DataSource = displayList;
+
+                // تنسيق أسماء الأعمدة (اختياري)
+                if (DGVCrudPrices.Columns["ServiceName"] != null)
+                    DGVCrudPrices.Columns["ServiceName"].HeaderText = "اسم الخدمة";
+
+                if (DGVCrudPrices.Columns["Price"] != null)
+                    DGVCrudPrices.Columns["Price"].HeaderText = "السعر الخاص";
+
+                // إخفاء الـ ID عشان مش محتاجين نظهره للمستخدم
+                if (DGVCrudPrices.Columns["ServiceId"] != null)
+                    DGVCrudPrices.Columns["ServiceId"].Visible = false;
+            }
+        }
+        private void LoadCustomerDataInCombo()
+        {
+            var Customers = _context.Customers.ToList();
+            CustomerCombo.DataSource = Customers;
+            CustomerCombo.ValueMember = "CustomerId";
+            CustomerCombo.DisplayMember = "Name";
+        }
+        private void LoadServicesDataInCombo(int? categoryId = null)
+        {
+            var servicesQuery = _context.Services.AsQueryable();
+            if (categoryId.HasValue && categoryId.Value != 0)
+                servicesQuery = servicesQuery.Where(s => s.CategoryId == categoryId.Value);
+
+            var services = servicesQuery.ToList();
+            ServicesCombo.DataSource = services;
+            ServicesCombo.ValueMember = "ServiceId";
+            ServicesCombo.DisplayMember = "ServiceName";
+        }
+
+        private void LoadCategoriesData()
+        {
+            var categories = _context.Categories.ToList();
+
+            // إضافة خيار "الكل" برقم 0
+            var allItem = new Category { CategoryId = 0, CategoryName = "كل الفئات" };
+            var list = new List<Category> { allItem };
+            list.AddRange(categories);
+
+            Catcombo.DataSource = list;
+            Catcombo.ValueMember = "CategoryId";
+            Catcombo.DisplayMember = "CategoryName";
+        }
+
+        private void CleanCustomerFields()
+        {
+            NameOfCustomer.Text = string.Empty;
+            PhoneText.Text = string.Empty;
+        }
+        private void CleanAddServicesFields()
+        {
+            numericUpDown1.Value = 0;
+        }
+        private bool IsExist(string nameYouAdd)
+        {
+            if (_context.Customers.Any(c => c.Name == nameYouAdd))
+            {
+                return true;
+            }
+            else
+                return false;
+        }
+        private void AddService_Click(object sender, EventArgs e)
+        {
+            if (NameOfCustomer.Text == "" || NameOfCustomer.Text == null)
+            {
+                ErrorMessageBox.ErrrorEnterALLRequireData();
+            }
+            else if (IsExist(NameOfCustomer.Text))
+            {
+                ErrorMessageBox.ErrorAllreadyExist();
+            }
+            else
+                try
+                {
+                    Customer c = new Customer();
+                    c.Name = NameOfCustomer.Text;
+                    c.Phone = PhoneText.Text;
+
+
+                    CleanCustomerFields();
+                    _context.Customers.Add(c);
+                    _context.SaveChanges();
+                    LoadCustomersData();
+                    LoadCustomerDataInCombo();
+                }
+                catch (Exception ex)
+                {
+                    ErrorMessageBox.ErrrorDatabase(ex);
+                }
+        }
+
+        private void UpdateBtn_Click(object sender, EventArgs e)
+        {
+            if (id == 0)
+            {
+                ErrorMessageBox.ErrorSelectProduct();
+            }
+            else if (NameOfCustomer.Text == "" || NameOfCustomer.Text == null)
+            {
+                ErrorMessageBox.ErrrorEnterALLRequireData();
+            }
+            else
+                try
+                {
+                    var Customer = _context.Customers.FirstOrDefault(c => c.CustomerId == id);
+                    Customer.Name = NameOfCustomer.Text;
+                    Customer.Phone = PhoneText.Text;
+                    _context.SaveChanges();
+                    CleanCustomerFields();
+                    LoadCustomersData();
+                    LoadCustomerDataInCombo();
+                    AddCustomer.Enabled = true;
+                }
+                catch (Exception ex)
+                {
+                    ErrorMessageBox.ErrrorDatabase(ex);
+                }
+        }
+
+        private void DGVCustomers_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (DGVCustomers.SelectedRows.Count == 0)
+            {
+                return;
+            }
+
+            var data = DGVCustomers.SelectedRows[0];
+
+            string GetSafeCellValue(string columnName)
+            {
+                return data.Cells[columnName]?.Value?.ToString() ?? string.Empty;
+            }
+
+            if (int.TryParse(GetSafeCellValue("ID"), out int selectedId))
+            {
+                id = selectedId;
+            }
+
+            NameOfCustomer.Text = GetSafeCellValue("Name");
+            PhoneText.Text = GetSafeCellValue("Phone");
+
+            AddCustomer.Enabled = false;
+        }
+
+        private void DeleteBtn_Click(object sender, EventArgs e)
+        {
+            if (id == 0)
+            {
+                // 1. التحقق من الاختيار
+                ErrorMessageBox.ErrorCustum("اختار العميل الذي  تريد مسحه");
+            }
+            else
+            {
+
+                var confirm = MessageBox.Show("هل انت متأكد انك تريد مسح هذا العميل؟ ", "اتمام عملية المسح", MessageBoxButtons.YesNo);
+                if (confirm == DialogResult.Yes)
+                {
+                    try
+                    {
+                        var customer = _context.Customers.First(c => c.CustomerId == id);
+
+                        _context.Customers.Remove(customer);
+                        _context.SaveChanges();
+
+
+                        CleanCustomerFields();
+                        LoadCustomersData();
+                        LoadCustomerDataInCombo();
+                        AddCustomer.Enabled = true;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        ErrorMessageBox.ErrrorDatabase(ex);
+                    }
+                }
+
+            }
+        }
+
+        #region Crud Services for each Customer 
+
+
+        private void AddServiceToCustomer_Click(object sender, EventArgs e)
+        {
+            CustomersPricesServicesViewModel VCustomer = new CustomersPricesServicesViewModel();
+            if (CustomerCombo.SelectedValue != null)
+            {
+                VCustomer.CustomersID = (int)CustomerCombo.SelectedValue;
+                LoadCustomerPrices(VCustomer.CustomersID);
+            }
+            else
+            {
+                ErrorMessageBox.ErrorCustum("الرجاء تحديد اسم العميل ");
+
+            }
+            if (ServicesCombo.SelectedValue != null)
+            {
+                var selectedService = (Service)ServicesCombo.SelectedItem;
+                VCustomer.ServiceID = (int)ServicesCombo.SelectedValue;
+                VCustomer.ServiceName = selectedService.ServiceName;
+            }
+            else
+            {
+                ErrorMessageBox.ErrorCustum("الرجاء تحديد الخدمة ");
+
+            }
+            if (numericUpDown1.Value <= 0)
+            {
+                ErrorMessageBox.ErrorCustum("ادخل قيمة صحيحة");
+            }
+            else
+            {
+                VCustomer.ServicePrice = numericUpDown1.Value;
+            }
+            bool IsExist = _context.CustomerPrices.Any(Cp => Cp.CustomerId == VCustomer.CustomersID && Cp.ServiceId == VCustomer.ServiceID);
+            if (IsExist)
+            {
+                ErrorMessageBox.ErrorCustum("الخدمة موجودة بالفعل ");
+            }
+            else try
+                {
+                    AddServicesToCustomerService.AddNewServicesToCustomer(VCustomer);
+                    LoadCustomerPrices(VCustomer.CustomersID);
+                }
+                catch (Exception ex)
+                {
+                    ErrorMessageBox.ErrrorDatabase(ex);
+                }
+        }
+
+        private void CustomerCombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (CustomerCombo.SelectedValue == null)
+            {
+                DGVCrudPrices.DataSource = null;
+                return;
+            }
+            if (!int.TryParse(CustomerCombo.SelectedValue.ToString(), out int selectedCustomerId)) return;
+
+            int? catId = null;
+            if (Catcombo.SelectedValue != null && int.TryParse(Catcombo.SelectedValue.ToString(), out int cid) && cid != 0)
+                catId = cid;
+
+            LoadPreviousDeptit(selectedCustomerId);
+            LoadCustomerPrices(selectedCustomerId, catId);
+        }
+        private void LoadPreviousDeptit(int customerId)
+        {
+            var previousDebit = PreviousDebtService.LoadCustomerPreviousDebt(customerId);
+            PreviousDebtText.Text = previousDebit.ToString("F2");
+            if (previousDebit > 0)
+            {
+                PreviousDebtText.ForeColor = Color.Red; // ديون
+            }
+            else
+            {
+                PreviousDebtText.Text = "لا يوجد دين سابق";
+                PreviousDebtText.ForeColor = Color.Black; // لا يوجد دين ولا رصيد
+            }
+        }
+
+        private void Catcombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (Catcombo.SelectedValue == null) return;
+            if (!int.TryParse(Catcombo.SelectedValue.ToString(), out int catId)) return;
+
+            // عدّل قائمة الخدمات حسب الفئة
+            LoadServicesDataInCombo(catId);
+
+            // إذا كان عميل محدد: حدّث جدول الأسعار لِعرض خدمات تلك الفئة فقط
+            if (CustomerCombo.SelectedValue != null && int.TryParse(CustomerCombo.SelectedValue.ToString(), out int custId))
+            {
+                LoadCustomerPrices(custId, catId);
+            }
+        }
+        #endregion
+
+        private void DGVCrudPrices_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (DGVCrudPrices.SelectedRows.Count == 0)
+            {
+                return;
+            }
+
+            var data = DGVCrudPrices.SelectedRows[0];
+
+            string GetSafeCellValue(string columnName)
+            {
+                return data.Cells[columnName]?.Value?.ToString() ?? string.Empty;
+            }
+
+            if (int.TryParse(GetSafeCellValue("ServiceId"), out int selectedId))
+            {
+                IdOfService = selectedId;
+            }
+
+            ServicesCombo.SelectedValue = GetSafeCellValue("ServiceId");
+            numericUpDown1.Text = GetSafeCellValue("Price");
+
+            //AddServiceToCustomer.Enabled = false;
+            disableEditMode();
+
+        }
+        private void disableEditMode()
+        {
+            if (CustomerCombo.Enabled == true && ServicesCombo.Enabled == true && AddServiceToCustomer.Enabled == true)
+            {
+                CustomerCombo.Enabled = false;
+                ServicesCombo.Enabled = false;
+                AddServiceToCustomer.Enabled = false;
+            }
+            else
+            {
+                CustomerCombo.Enabled = true;
+                ServicesCombo.Enabled = true;
+                AddServiceToCustomer.Enabled = true;
+            }
+
+        }
+        private void iconButton1_Click(object sender, EventArgs e)
+        {
+            if (IdOfService == 0)
+            {
+                ErrorMessageBox.ErrorSelectProduct();
+            }
+            else if (numericUpDown1.Value == 0)
+            {
+                ErrorMessageBox.ErrorCustum("ادخل سعر صحيح");
+            }
+            else
+                try
+                {
+                    CustomersPricesServicesViewModel viewModel = new CustomersPricesServicesViewModel
+                    {
+                        CustomersID = (int)CustomerCombo.SelectedValue,
+                        ServiceID = IdOfService,
+                        ServicePrice = numericUpDown1.Value
+                    };
+                    AddServicesToCustomerService.UpdateCustomerServicePrice(viewModel);
+                    LoadCustomerPrices(viewModel.CustomersID);
+                    CleanAddServicesFields();
+                    disableEditMode();
+                }
+                catch (Exception ex)
+                {
+                    ErrorMessageBox.ErrrorDatabase(ex);
+                }
+        }
+
+        private void iconButton3_Click(object sender, EventArgs e)
+        {
+            if (IdOfService == 0)
+            {
+                // 1. التحقق من الاختيار
+                ErrorMessageBox.ErrorCustum("اختار الخدمة التي  تريد مسحها");
+            }
+            else
+            {
+
+                var confirm = MessageBox.Show("هل انت متأكد انك تريد مسح هذه الخدمة؟ ", "اتمام عملية المسح", MessageBoxButtons.YesNo);
+                if (confirm == DialogResult.Yes)
+                {
+                    try
+                    {
+                        CustomersPricesServicesViewModel viewModel = new CustomersPricesServicesViewModel { CustomersID = (int)CustomerCombo.SelectedValue, ServiceID = IdOfService };
+                        AddServicesToCustomerService.DeleteCustomerService(viewModel);
+                        LoadCustomerPrices(viewModel.CustomersID);
+                        CleanAddServicesFields();
+                        disableEditMode();
+                    }
+                    catch (Exception ex)
+                    {
+
+                        ErrorMessageBox.ErrrorDatabase(ex);
+                    }
+                }
+
+            }
+        }
+
+        private void iconButton2_Click(object sender, EventArgs e)
+        {
+            var customer= CustomerCombo.SelectedItem as Customer;
+            string number = "+2"+customer.Phone;
+            string message = $"برجاء تسديد مبلغ ";
+
+
+            // Create the URI scheme string
+            var process = $"https://api.whatsapp.com/send?phone={number}&text={message}";
+
+            try
+            {
+                // Start the WhatsApp application
+                System.Diagnostics.Process.Start(process);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Could not open WhatsApp: {ex.Message}");
+            }
+        }
+    }
+}

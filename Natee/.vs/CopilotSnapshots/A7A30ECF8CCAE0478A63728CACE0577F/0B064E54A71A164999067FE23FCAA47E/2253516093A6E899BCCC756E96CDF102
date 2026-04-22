@@ -1,0 +1,38 @@
+﻿using Natee.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Natee.Services
+{
+    internal class ProfitReportService
+    {
+        public static decimal GetCashReport(DateTime date)
+        {
+            using (var context = new NateeDbContext())
+            {
+                var Cash = context.Invoices
+                    .Where(inv => inv.Order.OrderDate.HasValue && inv.Order.OrderDate.Value.Date == date.Date)
+                    .Sum(inv =>  inv.PaidAmount ?? 0);
+                return Cash;
+            }
+        }
+
+        public static decimal GetCashReportRange(DateTime fromDate, DateTime toDate)
+        {
+            // ensure toDate includes the whole day
+            var from = fromDate.Date;
+            var to = toDate.Date;
+
+            using (var context = new NateeDbContext())
+            {
+                var cash = context.Invoices
+                    .Where(inv => inv.Order.OrderDate.HasValue && inv.Order.OrderDate.Value.Date >= from && inv.Order.OrderDate.Value.Date <= to)
+                    .Sum(inv => inv.PaidAmount ??0);
+                return cash;
+            }
+        }
+    }
+}

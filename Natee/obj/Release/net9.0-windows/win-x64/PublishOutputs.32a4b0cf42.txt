@@ -1,0 +1,9 @@
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\Natee.pdb
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\appsettings.json
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\D3DCompiler_47_cor3.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\PenImc_cor3.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\PresentationNative_cor3.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\vcruntime140_cor3.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\wpfgfx_cor3.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\Microsoft.Data.SqlClient.SNI.dll
+E:\6- إدارة البيانات وقواعد البيانات\نتعي\Natee\Natee.exe

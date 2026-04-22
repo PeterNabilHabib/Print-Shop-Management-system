@@ -1,0 +1,218 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\services\\debtpaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:services\\debtpaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\crudinvoices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudinvoices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\crudinvoices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudinvoices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\paymentshistoryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:paymentshistoryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\makeinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:makeinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\makeinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:makeinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\crudcustomers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudcustomers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\models\\nateedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:models\\nateedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\crudcustomers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudcustomers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|e:\\peter\\iti .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\natee\\crudcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\crudcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{23985F4B-053D-4462-B179-906F086EF0B7}|Natee.csproj|solutionrelative:crudcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DebtPaymentService.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\Services\\DebtPaymentService.cs",
+              "RelativeDocumentMoniker": "Services\\DebtPaymentService.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\Services\\DebtPaymentService.cs",
+              "RelativeToolTip": "Services\\DebtPaymentService.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAiwIcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T18:57:07.657Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CrudInvoices.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudInvoices.cs",
+              "RelativeDocumentMoniker": "CrudInvoices.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudInvoices.cs",
+              "RelativeToolTip": "CrudInvoices.cs",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAAAMYAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T17:03:10.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CrudInvoices.cs [Design]",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudInvoices.cs",
+              "RelativeDocumentMoniker": "CrudInvoices.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudInvoices.cs [Design]",
+              "RelativeToolTip": "CrudInvoices.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T14:03:19.647Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PaymentsHistoryForm.cs [Design]",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\PaymentsHistoryForm.cs",
+              "RelativeDocumentMoniker": "PaymentsHistoryForm.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\PaymentsHistoryForm.cs [Design]",
+              "RelativeToolTip": "PaymentsHistoryForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T07:33:13.344Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-19T07:19:35.328Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "NateeDbContext.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\Models\\NateeDbContext.cs",
+              "RelativeDocumentMoniker": "Models\\NateeDbContext.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\Models\\NateeDbContext.cs",
+              "RelativeToolTip": "Models\\NateeDbContext.cs",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAswN0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T07:18:28.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CrudCustomers.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCustomers.cs",
+              "RelativeDocumentMoniker": "CrudCustomers.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCustomers.cs",
+              "RelativeToolTip": "CrudCustomers.cs",
+              "ViewState": "AgIAAPUCAAAAAAAAAAAYwBgDAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T06:51:49.089Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CrudCategory.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCategory.cs",
+              "RelativeDocumentMoniker": "CrudCategory.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCategory.cs",
+              "RelativeToolTip": "CrudCategory.cs",
+              "ViewState": "AgIAAI0AAADIzMzMzMwwwKEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T06:51:16.912Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MakeInvoice.cs [Design]",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\MakeInvoice.cs",
+              "RelativeDocumentMoniker": "MakeInvoice.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\MakeInvoice.cs [Design]",
+              "RelativeToolTip": "MakeInvoice.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T06:39:19.611Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MakeInvoice.cs",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\MakeInvoice.cs",
+              "RelativeDocumentMoniker": "MakeInvoice.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\MakeInvoice.cs",
+              "RelativeToolTip": "MakeInvoice.cs",
+              "ViewState": "AgIAABsDAAAAAAAAAAAiwCwDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T06:38:47.571Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CrudCustomers.cs [Design]",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCustomers.cs",
+              "RelativeDocumentMoniker": "CrudCustomers.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCustomers.cs [Design]",
+              "RelativeToolTip": "CrudCustomers.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T16:04:20.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CrudCategory.cs [Design]",
+              "DocumentMoniker": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCategory.cs",
+              "RelativeDocumentMoniker": "CrudCategory.cs",
+              "ToolTip": "E:\\peter\\ITI .net\\\u0645\u0631\u0627\u062C\u0639\u0629 back end\\Natee\\CrudCategory.cs [Design]",
+              "RelativeToolTip": "CrudCategory.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T16:36:00.936Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

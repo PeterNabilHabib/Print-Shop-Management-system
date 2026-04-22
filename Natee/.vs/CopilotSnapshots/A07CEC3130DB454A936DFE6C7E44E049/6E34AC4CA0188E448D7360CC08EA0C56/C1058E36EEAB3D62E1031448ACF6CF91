@@ -1,0 +1,25 @@
+﻿using Natee.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Natee.Services
+{
+    internal class PreviousDebtService
+    {
+        public static decimal LoadCustomerPreviousDebt(int customerId)
+        {
+            using (var context = new NateeDbContext())
+            {
+                var totalDebt = context.Invoices
+                    .Where(inv => inv.Order.CustomerId == customerId)
+                    .Sum(inv => inv.FinalTotal - inv.PaidAmount);
+                
+               return totalDebt??=0;
+                
+            }
+        }
+    }
+}
